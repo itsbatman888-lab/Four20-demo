@@ -1,0 +1,278 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOUR20 | Urban Luxury & Streetwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --accent: #000000;
+            --brand-gold: #D4AF37;
+            --bg-clean: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-clean);
+            color: var(--accent);
+            scroll-behavior: smooth;
+        }
+
+        .heading-font {
+            font-family: 'Unbounded', sans-serif;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background: #000;
+            color: #fff;
+            padding: 10px 0;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .category-card img {
+            transition: transform 0.6s scale;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="selection:bg-black selection:text-white">
+
+    <!-- Header -->
+    <nav class="fixed w-full z-[100] bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="heading-font font-bold text-2xl tracking-tighter">
+                FOUR<span class="text-stone-400">20</span>
+            </div>
+            
+            <div class="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-widest">
+                <a href="#new" class="hover:text-stone-400 transition">The New Drop</a>
+                <a href="#categories" class="hover:text-stone-400 transition">Collections</a>
+                <a href="#about" class="hover:text-stone-400 transition">Our Story</a>
+                <a href="#contact" class="hover:text-stone-400 transition">Find Us</a>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <i data-lucide="search" class="w-5 h-5 cursor-pointer"></i>
+                <i data-lucide="instagram" class="w-5 h-5 cursor-pointer" onclick="window.open('https://www.instagram.com/four20_kphb', '_blank')"></i>
+                <div class="md:hidden">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[90vh] flex items-end bg-stone-100 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&q=80&w=2000" 
+                 class="w-full h-full object-cover object-top" alt="Streetwear Hero">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 w-full px-6 pb-20 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end gap-6">
+            <div class="text-white reveal">
+                <p class="text-xs font-bold uppercase tracking-[0.5em] mb-4 text-white/80">KPHB Flagship Store</p>
+                <h1 class="heading-font text-5xl md:text-8xl leading-none">THE NEW <br> STANDARD.</h1>
+            </div>
+            <div class="reveal" style="transition-delay: 200ms;">
+                <a href="#categories" class="bg-white text-black px-10 py-5 font-bold uppercase text-xs tracking-widest hover:bg-black hover:text-white transition-all">Explore Collections</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-content heading-font text-xs uppercase tracking-widest font-bold">
+            NEW DROP ARRIVING SOON • PREMIUM STREETWEAR • HYDERABAD'S FINEST • FOUR20 KPHB • LUXURY ESSENTIALS • &nbsp;
+            NEW DROP ARRIVING SOON • PREMIUM STREETWEAR • HYDERABAD'S FINEST • FOUR20 KPHB • LUXURY ESSENTIALS • &nbsp;
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <span class="text-stone-400 font-bold uppercase tracking-[0.3em] text-[10px]">Established in Hyderabad</span>
+            <h2 class="heading-font text-3xl md:text-5xl mt-6 mb-10 leading-tight">WE DON'T JUST SELL CLOTHES. WE SELL <span class="text-stone-400">CHARACTER.</span></h2>
+            <p class="text-stone-500 leading-loose text-lg font-light">
+                At Four20, we believe in the hustle. Our brand is built for the individuals who are bold enough to stand out. From the streets of KPHB to the global stage, we curate the finest in oversized shirts, premium cargos, and essentials that speak louder than words.
+            </p>
+        </div>
+    </section>
+
+    <!-- Category Grid -->
+    <section id="categories" class="px-4 md:px-12 py-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Category 1 -->
+            <div class="category-card group cursor-pointer reveal">
+                <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&q=80&w=800" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all"></div>
+                </div>
+                <div class="mt-6 flex justify-between items-center border-b border-stone-100 pb-4">
+                    <div>
+                        <h3 class="heading-font text-lg">Oversized Shirts</h3>
+                        <p class="text-xs text-stone-400 uppercase tracking-widest mt-1">Premium Poplin & Linen</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-5 h-5 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                </div>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="category-card group cursor-pointer reveal" style="transition-delay: 150ms;">
+                <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1624371414361-e6e0ea58d38c?auto=format&fit=crop&q=80&w=800" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                </div>
+                <div class="mt-6 flex justify-between items-center border-b border-stone-100 pb-4">
+                    <div>
+                        <h3 class="heading-font text-lg">Cargo Trousers</h3>
+                        <p class="text-xs text-stone-400 uppercase tracking-widest mt-1">Street Engineered</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-5 h-5 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                </div>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="category-card group cursor-pointer reveal" style="transition-delay: 300ms;">
+                <div class="relative aspect-[4/5] overflow-hidden bg-stone-100">
+                    <img src="https://images.unsplash.com/photo-1618517351616-38fb9c5210c6?auto=format&fit=crop&q=80&w=800" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                </div>
+                <div class="mt-6 flex justify-between items-center border-b border-stone-100 pb-4">
+                    <div>
+                        <h3 class="heading-font text-lg">Urban Essentials</h3>
+                        <p class="text-xs text-stone-400 uppercase tracking-widest mt-1">Limited Edition Tees</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-5 h-5 -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Lookbook Section -->
+    <section class="py-32 bg-stone-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 mb-16 flex justify-between items-end">
+            <div>
+                <h2 class="heading-font text-4xl">Digital <br> Lookbook</h2>
+            </div>
+            <p class="text-xs font-bold uppercase tracking-widest border-b border-black pb-1 cursor-pointer hover:text-stone-400 hover:border-stone-400 transition">View All Shots</p>
+        </div>
+
+        <!-- Horizontal Scrollable Lookbook -->
+        <div class="flex overflow-x-auto gap-8 px-6 pb-12 no-scrollbar">
+            <div class="min-w-[300px] md:min-w-[450px] aspect-[4/5] bg-stone-200">
+                <img src="https://images.unsplash.com/photo-1516826435551-36a8a09e4575?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+            </div>
+            <div class="min-w-[300px] md:min-w-[450px] aspect-[4/5] bg-stone-200">
+                <img src="https://images.unsplash.com/photo-1525450824231-0829bb070228?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+            </div>
+            <div class="min-w-[300px] md:min-w-[450px] aspect-[4/5] bg-stone-200">
+                <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+            </div>
+            <div class="min-w-[300px] md:min-w-[450px] aspect-[4/5] bg-stone-200">
+                <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Instagram Section -->
+    <section id="contact" class="py-32 px-6 text-center border-t border-stone-100">
+        <div class="max-w-2xl mx-auto reveal">
+            <h2 class="heading-font text-4xl mb-8">Visit the Store</h2>
+            <p class="text-stone-500 mb-10 text-lg">Kukatpally Housing Board Colony, Hyderabad.<br>Open daily for the culture.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <button onclick="window.open('https://www.instagram.com/four20_kphb', '_blank')" class="bg-black text-white px-12 py-5 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-stone-800 transition">Follow @four20_kphb</button>
+                <button class="border border-black text-black px-12 py-5 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-black hover:text-white transition">Get Directions</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-stone-100">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="heading-font font-bold text-xl">FOUR20</div>
+            <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-400">
+                &copy; 2026 Four20 Apparel Group. Designed for the Culture.
+            </div>
+            <div class="flex gap-6">
+                <i data-lucide="instagram" class="w-5 h-5 cursor-pointer"></i>
+                <i data-lucide="twitter" class="w-5 h-5 cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Init icons
+        lucide.createIcons();
+
+        // Reveal on scroll logic
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Smooth header hide/show on scroll
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const nav = document.querySelector('nav');
+            
+            if (currentScroll <= 0) {
+                nav.classList.remove('-translate-y-full');
+                return;
+            }
+            
+            if (currentScroll > lastScroll) {
+                nav.classList.add('-translate-y-full');
+            } else {
+                nav.classList.remove('-translate-y-full');
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
+
+```
+
